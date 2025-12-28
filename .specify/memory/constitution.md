@@ -1,55 +1,51 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+Version change: N/A (initial creation) → 1.0.0
+List of modified principles: N/A (initial creation)
+Added sections: All sections are newly created based on the Todo In-Memory Python Console App requirements
+Removed sections: N/A
+Templates requiring updates:
+- ✅ plan-template.md - No specific updates needed; general template already references constitution
+- ✅ spec-template.md - No specific updates needed; general template already references constitution
+- ✅ tasks-template.md - No specific updates needed; general template already references constitution
+- ✅ adr-template.md - No specific updates needed; general template already references constitution
+- ✅ No command templates found in .specify/commands/
+- ✅ No runtime guidance docs found that reference constitution
+Follow-up TODOs:
+- TODO(RATIFICATION_DATE): Date set to 2025-01-01 as placeholder and should be updated to actual ratification date
+-->
+# Todo In-Memory Python Console App (Phase I) Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec-Driven Workflow (Mandatory)
+All development must follow the Agentic Dev Stack pipeline: Write a specification using Spec-Kit Plus, Generate a development plan, Break the plan into tasks, Implement each task using Qwen or Claude Code, No manual coding is allowed. Every iteration must be documented in the specs-history folder.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Technology Constraints
+The following technologies must be used: Python 3.13+, UV for environment and dependency management, Qwen for code generation, Spec-Kit Plus for specification authoring, Agentic Dev Stack workflow. No additional frameworks or libraries may be introduced unless explicitly justified in a spec.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Test-First (Mandatory)
+All functionality must have associated tests before implementation, following TDD principles where tests are written first, then code is implemented to pass those tests.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Memory-Only Persistence
+All data must exist only in memory with no file I/O, database, or external persistence allowed. IDs must be auto-incrementing integers starting from 1.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Clean Code and Readability
+Follow Pythonic naming conventions, Use modular functions, Avoid duplication, Ensure readability for judges and LLMs.
 
-### [PRINCIPLE_6_NAME]
+### Console UX Requirements
+Commands must be simple and predictable, Error messages must be explicit and unambiguous, No hidden features or undocumented behavior.
 
+## Functional Requirements
 
-[PRINCIPLE__DESCRIPTION]
+The application must support: Add Task (with title and description), Delete Task (by ID with error handling), Update Task (by ID with selective field updates), View All Tasks (displaying ID, Title, Description, and Status), Mark Task Complete/Incomplete (by ID with error handling).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All development must follow Spec-Kit Plus workflow, Code must be generated using Qwen, No manual coding is allowed, All changes must be documented in specs-history folder.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution defines the rules, constraints, and development workflow for building the Phase I Todo Application using Spec-Kit Plus, Qwen, and the Agentic Dev Stack. Its purpose is to ensure clarity, reproducibility, and strict adherence to spec-driven development with zero manual coding. All PRs/reviews must verify compliance with these principles. The project is complete when all five core features work correctly and the console app runs without errors.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-01 | **Last Amended**: 2025-12-28
